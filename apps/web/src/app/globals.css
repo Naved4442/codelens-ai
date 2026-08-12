@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ─── React Flow Dark Theme Overrides ─────────────────────── */
+
+/* Remove default white background from node wrappers */
+.react-flow__node {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* The inner node content retains its styled background from ASTGraph */
+.react-flow__node > div {
+  border-radius: 6px;
+}
+
+/* Dark minimap */
+.react-flow__minimap {
+  background: #0d0d0d !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 6px !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Dark controls */
+.react-flow__controls {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: #1a1a1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  fill: #a3a3a3 !important;
+  color: #a3a3a3 !important;
+  border-radius: 4px !important;
+  margin-bottom: 2px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #262626 !important;
+  fill: #e5e5e5 !important;
+}
+
+/* Dark panel backgrounds (bottom-left, bottom-right, etc.) */
+.react-flow__panel {
+  background: transparent !important;
+}
+
+/* Hide React Flow attribution or darken it */
+.react-flow__attribution {
+  background: transparent !important;
+}
+
+.react-flow__attribution a {
+  color: rgba(255, 255, 255, 0.15) !important;
+}
